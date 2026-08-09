@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - SpendWise</title>
+  <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- Left side: branding / info -->
+    <div class="left-section">
+
+    <img src="images/login-bg.jpg"class="register-image" alt="Finance"> 
+
+    <div class="register-overlay">
+
+        <h2>Start Your Financial Journey</h2>
+
+        <p>
+            Join SpendWise to track expenses,
+            manage budgets, and take control
+            of your finances.
+        </p>
+
+        <ul class="feature-list">
+            <li>Track Income & Expenses</li>
+            <li> Monthly Budget Planning</li>
+            <li> Secure Account</li>
+            <li> Easy Financial Management</li>
+        </ul>
+
+    </div>
+
+</div>
+
+
+    <!-- Right side: registration form -->
+    <div class="form-side">
+      <div class="form-box">
+
+        <h2>Sign Up</h2>
+        <p class="form-subtitle">Fill in your details to get started</p>
+
+        <!-- Success message, hidden by default -->
+        <div id="successMsg" class="success-message hidden">
+          Account created successfully! Redirecting to Login...
+        </div>
+
+        <form id="registerForm" novalidate>
+
+          <!-- Full Name -->
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name">
+            <span class="error-msg" id="fullNameError"></span>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="text" id="email" name="email" placeholder="Enter your email">
+            <span class="error-msg" id="emailError"></span>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" name="password" placeholder="Create a password">
+              <small class="password-hint">
+Password must contain:
+<br>• At least 8 characters
+<br>• One uppercase letter
+<br>• One lowercase letter
+<br>• One number
+<br>• One special character
+</small>
+              <button type="button" class="toggle-password" data-target="password">Show</button>
+            </div>
+            <!-- strength indicator -->
+            <div class="strength-bar">
+              <div id="strengthFill" class="strength-fill"></div>
+            </div>
+            <span id="strengthText" class="strength-text"></span>
+            <span class="error-msg" id="passwordError"></span>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password">
+              <button type="button" class="toggle-password" data-target="confirmPassword">Show</button>
+            </div>
+            <span class="error-msg" id="confirmPasswordError"></span>
+          </div>
+
+          <button type="submit" class="submit-btn">Create Account</button>
+
+          <p class="login-link">
+            Already have an account? <a href="login.html">Login</a>
+          </p>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/register.js"></script>
+</body>
+</html>

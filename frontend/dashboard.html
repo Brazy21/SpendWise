@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - SpendWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">SpendWise</div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active" data-page="dashboard">
+          <span class="nav-icon">🏠</span> Dashboard
+        </a>
+        <a href="income.html" class="nav-item" data-page="income">
+          <span class="nav-icon">💰</span> Income
+        </a>
+        <a href="expenses.html" class="nav-item" data-page="expenses">
+          <span class="nav-icon">💳</span> Expenses
+        </a>
+        <a href="budget.html" class="nav-item" data-page="budget">
+          <span class="nav-icon">🎯</span> Budget
+        </a>
+        
+        <a href="profile.html" class="nav-item" data-page="profile">
+          <span class="nav-icon">👤</span> Profile
+        </a>
+      </nav>
+
+      <a href="login.html" class="sidebar-logout" id="logoutBtn">
+    <span class="nav-icon">↩</span>
+    Logout
+</a>
+    </aside>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <div class="main-content">
+
+      <!-- Top header -->
+      <header class="top-header">
+
+  <div class="header-left">
+    <h1 id="greeting">Good Morning 👋</h1>
+    <p class="dashboard-subtitle">
+      Here's your financial overview for today.
+    </p>
+  </div>
+
+  <div class="header-right">
+
+    
+
+
+    <!-- Profile -->
+    <div class="profile-wrapper">
+
+      <a
+    href="profile.html"
+    class="profile-circle"
+    id="profileBtn"
+>
+    B
+</a>
+
+      <div class="profile-dropdown" id="profileDropdown">
+
+        <div class="profile-dropdown-user">
+          <a href="profile.html" class="profile-circle">U</a>
+
+          <div>
+            <strong>My Account</strong>
+            <span>SpendWise User</span>
+          </div>
+        </div>
+
+        <div class="dropdown-divider"></div>
+
+        <a href="profile.html">
+          👤 Profile
+        </a>
+
+        <a href="#">
+          ⚙️ Settings
+        </a>
+
+        <div class="dropdown-divider"></div>
+
+        <a href="login.html" class="logout-dropdown">
+          ↩ Logout
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+<!-- Summary cards -->
+<section class="summary-cards">
+
+    <!-- Current Balance -->
+    <div class="card">
+        <p class="card-label">Current Balance</p>
+        <h2 class="card-value" id="currentBalance">₹0.00</h2>
+
+        <p class="card-subtitle" id="balanceSubtitle">
+            No transactions yet
+        </p>
+    </div>
+
+
+    <!-- Total Income -->
+    <div class="card">
+        <p class="card-label">Total Income</p>
+        <h2 class="card-value" id="totalIncome">₹0.00</h2>
+
+        <p class="card-subtitle" id="incomeSubtitle">
+            No income added
+        </p>
+    </div>
+
+
+    <!-- Total Expenses -->
+    <div class="card">
+        <p class="card-label">Total Expenses</p>
+        <h2 class="card-value" id="totalExpense">₹0.00</h2>
+
+        <p class="card-subtitle" id="expenseSubtitle">
+            No expenses added
+        </p>
+    </div>
+
+
+    <!-- Monthly Budget -->
+    <div class="card">
+
+        <p class="card-label">Monthly Budget</p>
+
+        <h2 class="card-value" id="monthlyBudget">
+            ₹0.00
+        </h2>
+
+        <p class="card-subtitle" id="budgetRemaining">
+            Remaining ₹0.00
+        </p>
+
+        <div class="budget-progress">
+            <div
+                id="budgetProgressBar"
+                class="budget-progress-fill"
+            ></div>
+        </div>
+
+        <p class="card-subtitle" id="budgetPercentage">
+            0% Used
+        </p>
+
+    </div>
+
+</section>
+
+      <!-- Middle section: transactions + side column -->
+      <section class="content-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="panel transactions-panel">
+
+        <div class="panel-header">
+            <h3>Recent Transactions</h3>
+        </div>
+
+        <div id="recentTransactions">
+
+            <!-- Empty state -->
+            <div id="transactionEmptyState" class="empty-state">
+
+                <p class="empty-state-title">
+                    No transactions yet
+                </p>
+
+                <p class="empty-state-text">
+                    Add your first income or expense to start tracking your finances.
+                </p>
+
+                <div class="empty-actions">
+
+                    <a href="income.html" class="action-btn">
+                        + Add Income
+                    </a>
+
+                    <a href="expenses.html" class="action-btn action-btn-outline">
+                        + Add Expense
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT COLUMN -->
+    <div class="side-column">
+
+        <!-- Quick Actions -->
+        <div class="panel">
+
+            <div class="panel-header">
+                <h3>Quick Actions</h3>
+            </div>
+
+            <div class="quick-actions">
+
+                <a href="income.html" class="action-btn">
+                    + Add Income
+                </a>
+
+                <a href="expenses.html" class="action-btn">
+                    + Add Expense
+                </a>
+
+                <a href="budget.html" class="action-btn action-btn-outline">
+                    Set Budget
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Recent Activity -->
+        <div class="panel">
+
+            <div class="panel-header">
+                <h3>Recent Activity</h3>
+            </div>
+
+            <div id="recentActivity"></div>
+
+            <div id="activityEmptyState"
+                 class="empty-state empty-state-small">
+
+                <p class="empty-state-title">
+                    No recent activity.
+                </p>
+
+                <p class="empty-state-text">
+                    Your latest actions will appear here.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+      <!-- Monthly spending placeholder -->
+      <section class="panel spending-panel">
+
+    <div class="panel-header">
+        <h3>Monthly Spending</h3>
+    </div>
+
+    <div class="chart-container">
+    <canvas id="expenseChart"></canvas>
+</div>
+
+</section>
+
+      <!-- Footer -->
+      <footer class="dashboard-footer">
+        &copy; 2026 SpendWise
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

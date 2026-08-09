@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - SpendWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- ============ SIDEBAR (same as dashboard) ============ -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">SpendWise</div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item" data-page="dashboard">
+          <span class="nav-icon">🏠</span> Dashboard
+        </a>
+        <a href="income.html" class="nav-item" data-page="income">
+          <span class="nav-icon">💰</span> Income
+        </a>
+        <a href="expense.html" class="nav-item" data-page="expenses">
+          <span class="nav-icon">💳</span> Expenses
+        </a>
+        <a href="budget.html" class="nav-item" data-page="budget">
+          <span class="nav-icon">🎯</span> Budget
+        </a>
+        
+        <a href="profile.html" class="nav-item active" data-page="profile">
+          <span class="nav-icon">👤</span> Profile
+        </a>
+      </nav>
+
+      <a href="#" class="sidebar-logout" id="logoutBtn">
+    <span class="nav-icon">↩</span> Logout
+</a>
+    </aside>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <div class="main-content">
+
+      <!-- Top header -->
+      <header class="top-header">
+        <div>
+          <h1>Profile</h1>
+          <p class="page-subtitle">Manage your personal account information.</p>
+        </div>
+      </header>
+
+      <!-- Profile avatar card -->
+      <section class="panel profile-card">
+        <div class="profile-avatar" id="profileAvatar">U</div>
+        <div class="profile-identity">
+          <h2 class="profile-name" id="profileName">User</h2>
+
+<p class="profile-email" id="profileEmail">user@example.com</p>
+        </div>
+        
+      </section>
+
+      <!-- Personal Information -->
+      <section class="panel form-panel">
+        <div class="panel-header">
+          <h3>Personal Information</h3>
+        </div>
+
+        <!-- Success message, hidden by default -->
+        <div id="personalSuccessMsg" class="success-message hidden">
+          Profile updated successfully.
+        </div>
+
+        <form id="personalInfoForm" novalidate>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" value="User">
+              <span class="error-msg" id="fullNameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="text" id="email" name="email" placeholder="Enter your email" value="user@example.com">
+              <span class="error-msg" id="emailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="mobile">Mobile Number</label>
+              <input type="tel" id="mobile" name="mobile" placeholder="Enter your mobile number">
+              <span class="error-msg" id="mobileError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" name="dob">
+              <span class="error-msg" id="dobError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender">
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="error-msg" id="genderError"></span>
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Save Changes</button>
+            <button type="reset" class="btn-secondary" id="resetPersonalBtn">Reset</button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- Change Password -->
+      <section class="panel form-panel">
+        <div class="panel-header">
+          <h3>Change Password</h3>
+        </div>
+
+        <!-- Success message, hidden by default -->
+        <div id="passwordSuccessMsg" class="success-message hidden">
+          Password updated successfully.
+        </div>
+
+        <form id="passwordForm" novalidate>
+
+          <div class="form-grid">
+
+            <div class="form-group full-width">
+              <label for="currentPassword">Current Password</label>
+              <input type="password" id="currentPassword" name="currentPassword" placeholder="Enter current password">
+              <span class="error-msg" id="currentPasswordError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="newPassword">New Password</label>
+              <input type="password" id="newPassword" name="newPassword" placeholder="At least 8 characters">
+              <span class="error-msg" id="newPasswordError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter new password">
+              <span class="error-msg" id="confirmPasswordError"></span>
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Update Password</button>
+            <button type="button" class="btn-secondary" id="cancelPasswordBtn">Cancel</button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- Account Information (read-only) -->
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Account Information</h3>
+        </div>
+
+        <div class="info-list">
+          <div class="info-row">
+            <span class="info-label">Account Type</span>
+            <span class="info-value">Personal</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Member Since</span>
+            <span id="memberSince" class="info-value"></span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Email Verification</span>
+            <span class="status-badge status-good">Verified</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Account Status</span>
+            <span class="status-badge status-good">Active</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="dashboard-footer">
+        &copy; 2026 SpendWise
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="js/profile.js"></script>
+</body>
+</html>

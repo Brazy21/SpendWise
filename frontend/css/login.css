@@ -1,0 +1,319 @@
+/* ==========================================================
+   SpendWise - Login Page
+========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#EEF2F7;
+    color:#333;
+}
+
+a{
+    text-decoration:none;
+}
+
+/* ================= Layout ================= */
+
+.login-wrapper{
+    display:flex;
+    min-height:100vh;
+}
+
+/* ================= Left Section ================= */
+
+.left-section{
+    flex:1;
+    position:relative;
+    overflow:hidden;
+    min-height:100vh;
+}
+
+.left-section img{
+    width:100%;
+    height:100vh;
+    object-fit:cover;
+    display:block;
+}
+
+/* Dark overlay */
+
+.left-section::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: rgba(0,0,0,.22);
+}
+
+/* Text over image */
+
+.login-overlay{
+    position:absolute;
+    bottom:70px;
+    left:60px;
+    z-index:2;
+    color:#F8FAFC;
+    color:#E2E8F0;
+}
+
+.login-overlay h2{
+    font-size:40px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.login-overlay p{
+    font-size:18px;
+    line-height:1.7;
+    max-width:420px;
+}
+
+/* ================= Right Section ================= */
+
+.right-section{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: #F5F7FA;
+
+    padding:40px;
+}
+
+/* ================= Login Card ================= */
+
+.login-card{
+    background:#FFFFFF;
+    border:none;
+    border-radius:20px;
+    max-width: 450px;
+    padding: 50px 45px;
+    box-shadow:0 20px 50px rgba(0,0,0,.08);
+}
+
+.auth-logo{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.auth-logo img{
+    height:80px;
+}
+
+.login-card h2{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:30px;
+    font-weight:700;
+    color:#111827;
+}
+
+/* ================= Form ================= */
+
+.form-group{
+    margin-bottom:24px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-size:15px;
+    font-weight:500;
+}
+
+.form-group input{
+    width:100%;
+    padding:13px 15px;
+    border:1px solid #d6d9df;
+    border-radius:8px;
+    font-size:15px;
+    font-family:'Poppins',sans-serif;
+    transition:.3s;
+}
+
+.form-group input:focus{
+    outline:none;
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+}
+
+/* ================= Password ================= */
+
+.password-wrapper{
+    position:relative;
+}
+
+.password-wrapper input{
+    padding-right:70px;
+}
+
+.toggle-password{
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    border:none;
+    background:none;
+    color:#2563eb;
+    cursor:pointer;
+    font-size:14px;
+}
+
+/* ================= Error ================= */
+
+.error-message{
+    display:block;
+    margin-top:5px;
+    color:#dc2626;
+    font-size:13px;
+    min-height:18px;
+}
+
+.success-message{
+    text-align:center;
+    color:#16a34a;
+    margin-bottom:15px;
+}
+
+/* ================= Options ================= */
+
+.form-options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:20px 0;
+    font-size:14px;
+}
+
+.remember-me{
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.forgot-link{
+    color:#2563eb;
+}
+
+.forgot-link:hover{
+    text-decoration:underline;
+}
+
+/* ================= Button ================= */
+
+.btn-login{
+    height: 52px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#2D6CDF;
+    color:#fff;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn-login:hover{
+    background:#1F5CD5;
+}
+
+/* ================= Register ================= */
+
+.register-text{
+    margin-top:22px;
+    text-align:center;
+    font-size:14px;
+}
+
+.register-text a{
+    color:#2563eb;
+    font-weight:600;
+}
+
+.register-text a:hover{
+    text-decoration:underline;
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:900px){
+
+    .login-wrapper{
+        flex-direction:column;
+    }
+
+    .left-section{
+        min-height:320px;
+    }
+
+    .login-overlay{
+        left:35px;
+        bottom:35px;
+    }
+
+    .login-overlay h2{
+        font-size:30px;
+    }
+
+    .login-overlay p{
+        font-size:16px;
+    }
+
+    .right-section{
+        padding:25px;
+    }
+
+    .login-card{
+        padding:30px;
+    }
+
+}
+
+.login-overlay{
+    position:absolute;
+    left:60px;
+    bottom:100px;   /* was 70px */
+    z-index:2;
+    color:#fff;
+}
+
+.login-overlay h2{
+    font-size:38px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.login-overlay p{
+    font-size:18px;
+    line-height:1.7;
+    max-width:400px;
+}
+
+.login-left::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.28);
+}
+
+input{
+    background:#FAFAFA;
+    border:1px solid #E4E7EC;
+}
+
+input:focus{
+    border-color:#2D6CDF;
+    box-shadow:0 0 0 4px rgba(45,108,223,.15);
+}
+
+.login-left img{
+    border-radius:20px 0 0 20px;
+}
+
