@@ -187,7 +187,7 @@ else if (!passwordPattern.test(password)) {
     }
 
     // Send data to FastAPI
-fetch("http://127.0.0.1:8000/users/register", {
+fetch("https://spendwise-6kds.onrender.com/users/register", {
   method: "POST",
   headers: {
     "Content-Type": "application/json"

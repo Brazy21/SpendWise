@@ -208,13 +208,13 @@ function setupBudgetForm() {
             amount: parseFloat(document.getElementById("budgetAmount").value)
         };
 
-        let url = "http://127.0.0.1:8000/budget/";
+        let url = "https://spendwise-6kds.onrender.com/budget/";
         let method = "POST";
 
         const budgetId = document.getElementById("budgetId").value;
 
         if(budgetId){
-            url = `http://127.0.0.1:8000/budget/${budgetId}`;
+            url = `https://spendwise-6kds.onrender.com/budget/${budgetId}`;
             method = "PUT";
         }
 
@@ -336,7 +336,7 @@ function setupDeleteModal() {
 
     const token = localStorage.getItem("access_token");
 
-    fetch(`http://127.0.0.1:8000/budget/${pendingDeleteId}`, {
+    fetch(`https://spendwise-6kds.onrender.com/budget/${pendingDeleteId}`, {
 
         method: "DELETE",
 
@@ -547,7 +547,7 @@ async function loadBudgets(
 
     const token = localStorage.getItem("access_token");
 
-    let url = "http://127.0.0.1:8000/budget/?";
+    let url = "https://spendwise-6kds.onrender.com/budget/?";
 
 if(month){
     url += `month=${month}&`;

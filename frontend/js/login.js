@@ -60,7 +60,7 @@ loginForm.addEventListener("submit", function (e) {
  // Login API
 if (isValid) {
 
-  fetch("http://127.0.0.1:8000/users/login", {
+  fetch("https://spendwise-6kds.onrender.com/users/login", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"

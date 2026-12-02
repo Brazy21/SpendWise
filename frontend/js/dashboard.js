@@ -117,7 +117,7 @@ function loadDashboard() {
         return;
     }
 
-    fetch("http://127.0.0.1:8000/dashboard/", {
+    fetch("https://spendwise-6kds.onrender.com/dashboard/", {
 
         method: "GET",
 
@@ -488,7 +488,7 @@ function loadExpenseChart() {
 
 
     fetch(
-        "http://127.0.0.1:8000/dashboard/monthly-expenses",
+        "https://spendwise-6kds.onrender.com/dashboard/monthly-expenses",
         {
             method: "GET",
 

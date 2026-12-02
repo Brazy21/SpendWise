@@ -176,8 +176,8 @@ const expenseData = {
 };
 
 const url = isEditing
-    ? `http://127.0.0.1:8000/expense/${document.getElementById("expenseId").value}`
-    : "http://127.0.0.1:8000/expense/";
+    ? `https://spendwise-6kds.onrender.com/expense/${document.getElementById("expenseId").value}`
+    : "https://spendwise-6kds.onrender.com/expense/";
 
 const method = isEditing ? "PUT" : "POST";
 
@@ -313,7 +313,7 @@ function setupDeleteModal() {
 
   confirmBtn.addEventListener("click", function () {
 
-    fetch(`http://127.0.0.1:8000/expense/${pendingDeleteId}`, {
+    fetch(`https://spendwise-6kds.onrender.com/expense/${pendingDeleteId}`, {
         method: "DELETE",
         headers: {
             "Authorization": "Bearer " + localStorage.getItem("access_token")
@@ -507,7 +507,7 @@ function loadExpenses() {
     const payment = document.getElementById("filterPaymentMethod").value;
     const sort = document.getElementById("sortOrder").value;
 
-    let url = "http://127.0.0.1:8000/expense/?";
+    let url = "https://spendwise-6kds.onrender.com/expense/?";
 
 if (category) url += `category=${category}&`;
 if (month) url += `month=${month}&`;

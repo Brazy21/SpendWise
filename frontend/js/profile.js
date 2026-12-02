@@ -71,7 +71,7 @@ function setupPersonalInfoForm() {
 
     const token = localStorage.getItem("access_token");
 
-    fetch("http://127.0.0.1:8000/profile/", {
+    fetch("https://spendwise-6kds.onrender.com/profile/", {
 
         method: "PUT",
 
@@ -188,7 +188,7 @@ function setupPasswordForm() {
 
     const token = localStorage.getItem("access_token");
 
-fetch("http://127.0.0.1:8000/profile/change-password", {
+fetch("https://spendwise-6kds.onrender.com/profile/change-password", {
     method: "PUT",
     headers: {
         "Content-Type": "application/json",
@@ -292,7 +292,7 @@ function loadProfile() {
 
     const token = localStorage.getItem("access_token");
 
-    fetch("http://127.0.0.1:8000/profile/", {
+    fetch("https://spendwise-6kds.onrender.com/profile/", {
     headers: {
         Authorization: "Bearer " + token
     }

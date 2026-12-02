@@ -193,8 +193,8 @@ const incomeData = {
 };
 
 const url = isEditing
-    ? `http://127.0.0.1:8000/income/${document.getElementById("incomeId").value}`
-    : "http://127.0.0.1:8000/income/";
+    ? `https://spendwise-6kds.onrender.com/income/${document.getElementById("incomeId").value}`
+    : "https://spendwise-6kds.onrender.com/income/";
 
 const method = isEditing ? "PUT" : "POST";
 
@@ -333,7 +333,7 @@ function setupDeleteModal() {
 
     
 
-    fetch(`http://127.0.0.1:8000/income/${pendingDeleteId}`, {
+    fetch(`https://spendwise-6kds.onrender.com/income/${pendingDeleteId}`, {
         method: "DELETE",
         headers: {
             "Authorization": "Bearer " + localStorage.getItem("access_token")
@@ -503,7 +503,7 @@ if (payment) params.append("payment_method", payment);
 
 params.append("sort", sort);
 
-const url = `http://127.0.0.1:8000/income/?${params.toString()}`;
+const url = `https://spendwise-6kds.onrender.com/income/?${params.toString()}`;
 
     fetch(url, {
         method: "GET",

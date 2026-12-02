@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", function () {
         try {
 
             const response = await fetch(
-                "http://127.0.0.1:8000/users/forgot-password?email="
+                "https://spendwise-6kds.onrender.com/users/forgot-password?email="
                 + encodeURIComponent(email),
                 {
                     method: "POST"
